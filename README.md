@@ -17,7 +17,7 @@ Charts are published to `registry-1.docker.io/amdenterpriseai`. Deployment instr
 | Path | Description |
 |------|-------------|
 | [`solution-blueprints/`](solution-blueprints/README.md) | Kubernetes applications. Each directory is a Helm chart. |
-| [`platform-blueprints/`](platform-blueprints/deskside-secure-agent-gateway/README.md) | Single-machine applications. |
+| [`platform-blueprints/`](platform-blueprints/) | Single-machine applications. |
 | [`aimcharts/`](aimcharts/aimchart-llm/README.md) | Reusable Helm charts for AIM models and supporting services. |
 
 ## Solution Blueprints
@@ -53,6 +53,7 @@ Each chart below is a deployable application. Open the folder link for the short
 
 | Blueprint | Description |
 |-----------|-------------|
+| [AI Chief of Staff](platform-blueprints/ai-chief-of-staff/README.md) | A Windows assistant that organizes work into tasks and projects using evidence from Outlook, Teams, Jira and other connected sources. |
 | [Deskside Secure Agent Gateway](platform-blueprints/deskside-secure-agent-gateway/README.md) | Single-machine gateway that sandboxes and audits a coding agent. Validated on AMD Strix Halo. |
 
 ## Versioning

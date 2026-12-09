@@ -6,13 +6,15 @@ SPDX-License-Identifier: MIT
 
 # AI Chief of Staff
 
-A personal AI assistant on each AMD Ryzen AI PC that reads your mail, meetings, chat and tickets,
-and tells you what to do first, with local AI on the PC. Built on
-[Chief of Staff](https://github.com/amd/chief-of-staff) 0.3.0.
+Chief of Staff brings Outlook, Teams, Jira and other connected sources into one prioritized task list
+on your AMD Ryzen AI PC. Group tasks by project, ask what needs your attention, and review the source
+messages and tickets behind an answer. The app stores synced data locally and can send relevant
+context to the configured model provider. Built on [Chief of Staff](https://github.com/amd/chief-of-staff) 0.3.0.
 
 ## Documentation
 
 - [Overview, getting started and try it](docs/README.md)
+- [Try a project follow-up across Outlook, Teams and Jira](docs/README.md#follow-up-across-outlook-teams-and-jira)
 - [Deployment and security](docs/DEPLOYMENT.md)
 
 ## Blueprint Structure

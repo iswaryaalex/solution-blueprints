@@ -30,19 +30,38 @@ let it propose calendar changes that reach Outlook only after you approve them.
 **The outcome:** you start the day knowing what matters most, with the evidence one click away, and
 nothing in your calendar changes without you.
 
-![Work sources are read by Chief of Staff on the PC. The app syncs them, finds and ranks tasks, and answers questions with sources. It runs local models through Lemonade on the Ryzen AI Max GPU, keeps its data in a local database, and proposes calendar changes for your approval. Heavier jobs go to a cloud model.](architecture-diagram.png)
+```mermaid
+flowchart TD
+    work["Outlook, Teams, Jira and GitHub"]
+    context["OneNote, shared documents, local files and Hacker News"]
+    subgraph pc["AMD Ryzen AI PC"]
+        sync["Sync connected sources"]
+        db[("Local database")]
+        app["Chief of Staff · tasks, projects and chat"]
+        local["Local models via Lemonade"]
+        approval["Review a proposed calendar change"]
+        sync --> db --> app
+        app <--> local
+        app --> approval
+    end
+    work --> sync
+    context --> sync
+    app <-->|Relevant context and model responses| cloud["Configured cloud model"]
+    approval -->|Only when approved| calendar["Outlook calendar"]
+```
 
 ## Key Capabilities
 
 - **One task list** built from actionable work in Outlook, Teams, Jira and GitHub, with links to
-  the source items. OneNote pages, shared documents and local files provide evidence for search and chat.
+  the source items. Group related tasks in a project so you can review its open follow-ups together.
+  OneNote pages, shared documents and local files provide evidence for search and chat.
   A new sync never duplicates a task or overwrites your edits.
 - **Chat about a task:** answers cite the messages and links they used.
 - **Calendar changes on approval:** it can propose creating, changing or cancelling a meeting you
   organize; Outlook changes only after you approve that exact change.
 - **Daily briefing** at 7am (Pacific time by default), and code reviews of GitHub pull requests waiting on you, shown in the app.
 - **Dictation:** press Ctrl+Shift+Space and speak; speech is transcribed on the PC.
-- **Projects:** group tasks, and tell the app where new tasks belong.
+- **Project instructions:** tell the app where new tasks belong as they arrive.
 
 ## How It Works
 
@@ -154,23 +173,22 @@ Summarize the source.
 
 Expected: answers drawn from the task's evidence, naming the sender and thread, or links, they used.
 
-**Follow up across Outlook, Teams and Jira**
+### Follow up across Outlook, Teams and Jira
 
-In demo accounts connected to Chief of Staff, prepare three records for the same launch review:
+Choose a project you already follow across these sources. For example, a launch organizer emails
+you asking for the presenter’s name by Thursday. Alex volunteers in the project’s Teams chat,
+and the Jira issue “Confirm launch review presenter” is still **To Do**.
 
-- Outlook mail asks you to confirm the presenter by Thursday.
-- In a recent Teams chat, Alex volunteers to present.
-- A Jira issue assigned to you, “Confirm launch review presenter,” is still **To Do**.
-
-Sync the three sources, select the follow-up task and ask:
+Sync your connected sources, select a task in the project and ask a question like this one:
 
 ```text
 What do I still owe for the launch review? Show me which source supports each part of your answer.
 ```
 
-Expected: Outlook supplies the Thursday deadline, Teams identifies Alex as the volunteer, and Jira
-shows the confirmation task is open. You still owe the organizer a confirmed name. Check each claim
-against its source, including the Jira issue key.
+In this example, you still owe the organizer a confirmed name by Thursday. Alex has volunteered,
+and the confirmation task is still open. Check the deadline against the email, the offer against
+the Teams message, and the status against the Jira issue. If chat cannot find one of the records,
+check the source before following up.
 
 **Plan your day**
 
