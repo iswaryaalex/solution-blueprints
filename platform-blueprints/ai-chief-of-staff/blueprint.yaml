@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-name: chief-of-staff
+name: ai-chief-of-staff
 version: 0.1.0
 status: preview                     # an installable preview release, ahead of general availability
 title: "AI Chief of Staff"
