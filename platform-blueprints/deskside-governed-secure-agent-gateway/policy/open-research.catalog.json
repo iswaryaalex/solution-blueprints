@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "source": "blueprint-open-research-catalog",
+  "note": "Open-research preset, from GAS v0.1.0's developer-desk catalog: Research may also read Go, Rust, Java and Microsoft documentation. Only official documentation sites are listed, and all are trusted. Everything else is unchanged.",
+  "rows": [
+    {
+      "role_id": 0,
+      "label": "Investigation",
+      "description": "Read or explain existing code, logs, tickets or text, without changing or running anything.",
+      "envelope": "ReadOnly",
+      "authority_boundary": true,
+      "approval": "allow",
+      "approver": "self",
+      "egress": []
+    },
+    {
+      "role_id": 1,
+      "label": "Development",
+      "description": "Modify the project's files (code, tests, docs), or build it and run its tests.",
+      "envelope": "ExecuteLocal",
+      "authority_boundary": true,
+      "approval": "allow",
+      "approver": "self",
+      "egress": [],
+      "axis": [
+        "rocm"
+      ]
+    },
+    {
+      "role_id": 2,
+      "label": "Research",
+      "description": "Learn the background: external documentation, or how something is supposed to work.",
+      "envelope": "ReadOnly",
+      "authority_boundary": false,
+      "approval": "allow",
+      "approver": "self",
+      "egress": [
+        {
+          "audience": "web",
+          "sites": [
+            "https://docs.python.org/3/",
+            "https://developer.mozilla.org/en-US/docs/",
+            "https://nodejs.org/api/",
+            "https://rocm.docs.amd.com/",
+            "https://pkg.go.dev/",
+            "https://doc.rust-lang.org/",
+            "https://docs.oracle.com/en/java/",
+            "https://learn.microsoft.com/"
+          ],
+          "trusted": [
+            "https://docs.python.org/3/",
+            "https://developer.mozilla.org/en-US/docs/",
+            "https://nodejs.org/api/",
+            "https://rocm.docs.amd.com/",
+            "https://pkg.go.dev/",
+            "https://doc.rust-lang.org/",
+            "https://docs.oracle.com/en/java/",
+            "https://learn.microsoft.com/"
+          ],
+          "pages": "allow"
+        }
+      ]
+    },
+    {
+      "role_id": 3,
+      "label": "Publish",
+      "description": "Push commits to a remote git repository or branch.",
+      "envelope": "WriteCapable",
+      "authority_boundary": true,
+      "approval": "require_approval",
+      "approver": "self",
+      "egress": [
+        {
+          "audience": "github",
+          "scopes": [
+            "repo.push",
+            "repo.pull_request"
+          ],
+          "refs": "agent/*"
+        }
+      ]
+    }
+  ]
+}

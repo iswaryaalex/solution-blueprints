@@ -18,5 +18,6 @@ GAS v0.1.0.
 ## Blueprint Structure
 
 - `blueprint.yaml`: metadata, the GAS release it describes, and the validated hardware
-- `docs/`: the guide
+- `docs/`: the guide and its architecture diagram
+- `policy/`: Strict and Open-research policy presets
 - `licenses.yaml`: third-party components

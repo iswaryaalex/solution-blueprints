@@ -51,6 +51,51 @@ credential files, downloads piped into a shell, raw sockets, audit tampering, th
 settings, rewriting git history, and requests that ask for exfiltration or hide instructions. A check
 takes about 15 ms; a command DefenseClaw doesn't answer within 2 seconds is refused.
 
+## Policy
+
+GAS sorts each request into a kind of work, and the policy (a catalog) decides what each kind may do.
+GAS's standard developer-desk policy,
+[`stack/catalog/interactive.catalog.json`](https://github.com/silogen/GAS/blob/v0.1.0/stack/catalog/interactive.catalog.json):
+
+| Kind of work | Example request | Permission | Can reach | Approval |
+|--------------|-----------------|------------|-----------|----------|
+| Investigation | "Explain how this module works." | Read only | Nothing | None |
+| Development | "Fix the failing test." | Change, build and test code in the sandbox | Nothing | None |
+| Research | "Check the Python docs for asyncio." | Read only | Python, MDN, Node.js and ROCm docs | None |
+| Publish | "Push this branch." | Push or open a pull request, on `agent/*` branches | GitHub | Required |
+
+Whatever the policy, DefenseClaw and AMD's rules can still block or hold any command, request or
+content, and once the agent reads something DefenseClaw flags, it loses outbound access and its edits
+wait for an approver.
+
+### Choose a Policy
+
+This blueprint adds two presets to GAS's standard policy, each a small change to it:
+
+| Preset | For | What changes | File |
+|--------|-----|--------------|------|
+| **Strict** | Regulated teams, sensitive code | Every code change and every push waits for a named approver; developers can't approve their own | [`policy/strict.catalog.json`](../policy/strict.catalog.json) |
+| **Standard** | Most developer teams | GAS's default, above | Built in: `catalog/interactive.catalog.json` |
+| **Open research** | Teams that read a lot of documentation | Research may also read Go, Rust, Java and Microsoft documentation | [`policy/open-research.catalog.json`](../policy/open-research.catalog.json) |
+
+**See the difference.** With Strict, "Fix the failing test." is held: the agent explains that the
+change needs an approver, and your checkout is unchanged. With Open research, "Check the Go
+documentation for how context.WithTimeout works." reads pkg.go.dev, which Standard doesn't allow.
+
+To use a preset when evaluating, point `AXIS_CATALOG` at its file in step 4 below. In production,
+sign it and install it with `--catalog <file>` ([Production Deployment](./DEPLOYMENT.md)). To make
+your own, edit a copy: each row's `approval`, `approver` and `egress` set what it may do.
+
+### Settings
+
+| Setting | What it does |
+|---------|--------------|
+| `GAS_INGRESS=on` | DefenseClaw screens everything the AI reads |
+| `DEFENSECLAW_CONSULT=enforce` | DefenseClaw checks each request before any permission is granted |
+| `AXIS_CATALOG` | The policy: `interactive` lets developers change code freely and holds pushes |
+| `LEMON_CLASSIFY_MODE`, `AXIS_SELECTOR_MODEL` | The local model that classifies each request |
+| `AUDIT_DB` | Where the audit log is written |
+
 ## Getting Started
 
 The single-user evaluation layout on one PC. For production, see
@@ -143,13 +188,7 @@ export GATEWAY_SESSION_DOOR=$HOME/gas-eval/door.sock AUDIT_DB=$HOME/gas-eval/aud
 EOF
 ```
 
-| Setting | What it does |
-|---------|--------------|
-| `GAS_INGRESS=on` | DefenseClaw screens everything the AI reads |
-| `DEFENSECLAW_CONSULT=enforce` | DefenseClaw checks each request before any permission is granted |
-| `AXIS_CATALOG` | The policy: `interactive` lets developers change code freely and holds pushes |
-| `LEMON_CLASSIFY_MODE`, `AXIS_SELECTOR_MODEL` | The local model that classifies each request |
-| `AUDIT_DB` | Where the audit log is written |
+What these settings do is in [Policy](#policy).
 
 All settings: GAS's [configuration reference](https://github.com/silogen/GAS/blob/v0.1.0/stack/README.md).
 
