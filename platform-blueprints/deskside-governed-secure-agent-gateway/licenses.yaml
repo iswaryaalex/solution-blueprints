@@ -1,0 +1,26 @@
+# Copyright © Advanced Micro Devices, Inc., or its affiliates.
+#
+# SPDX-License-Identifier: MIT
+
+# Main third-party components GAS installs or ships, as in docs/README.md.
+components:
+  - name: AXIS
+    spdx: Apache-2.0
+  - name: better-sqlite3
+    spdx: MIT
+  - name: Claude Code
+    spdx: LicenseRef-Anthropic-Commercial-Terms
+  - name: DefenseClaw
+    spdx: Apache-2.0
+  - name: Firecracker
+    spdx: Apache-2.0
+  - name: Lemonade SDK
+    spdx: Apache-2.0
+  - name: Linux kernel (session microVM)
+    spdx: GPL-2.0-only
+  - name: Node.js
+    spdx: MIT
+  - name: Ubuntu 24.04 packages (session microVM root filesystem)
+    spdx: LicenseRef-Ubuntu-Package-Licenses
+  - name: vLLM Semantic Router
+    spdx: Apache-2.0

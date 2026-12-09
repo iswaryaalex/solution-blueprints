@@ -53,6 +53,7 @@ Each chart below is a deployable application. Open the folder link for the short
 
 | Blueprint | Description |
 |-----------|-------------|
+| [AMD GAS + Cisco DefenseClaw: Deskside Governed Secure Agent Gateway](platform-blueprints/deskside-governed-secure-agent-gateway/README.md) | A governed local agentic stack on AMD Ryzen AI Max: run AI agents on real work with every action permitted, contained and audited. |
 | [Deskside Secure Agent Gateway](platform-blueprints/deskside-secure-agent-gateway/README.md) | Single-machine gateway that sandboxes and audits a coding agent. Validated on AMD Strix Halo. |
 
 ## Versioning

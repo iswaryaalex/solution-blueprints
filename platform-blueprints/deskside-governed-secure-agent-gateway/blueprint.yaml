@@ -1,0 +1,34 @@
+# Copyright © Advanced Micro Devices, Inc., or its affiliates.
+#
+# SPDX-License-Identifier: MIT
+
+# Metadata for a single-machine platform blueprint. Platform blueprints are not
+# Helm charts; this file plays the role of Chart.yaml's annotations.
+name: deskside-governed-secure-agent-gateway
+version: 0.1.0
+status: deployable          # deployable: customers can install it; showcase: demonstrated by AMD
+title: "AMD GAS + Cisco DefenseClaw: Deskside Governed Secure Agent Gateway"
+description:
+  short: "A governed local agentic stack on AMD Ryzen AI Max: run AI agents on real work with every action permitted, contained and audited."
+  full: >-
+    A single-machine gateway (AMD GAS) that governs an AI agent (Claude Code) on AMD Ryzen AI Max,
+    with Cisco DefenseClaw judging the request, each command, incoming content and outgoing data:
+    per-request permissions, an isolated sandbox VM for every command, screening of
+    untrusted content, approval before anything leaves or changes, and a tamper-evident
+    audit log. Runs a local model by default, with an optional governed route to cloud models.
+tags: "agents, security, governance, sandbox, audit, local-llm, cisco, defenseclaw, splunk"
+verticals: "cross-industry"
+
+# The GAS release this blueprint describes. Its results were measured on 2026-12-08 at commit
+# a86240fa, newer than v0.1.0, and have not been re-run on v0.1.0.
+platform:
+  name: GAS
+  repository: https://github.com/silogen/GAS
+  gas_version: v0.1.0
+  tested_commit: a86240fa
+  tested: "2026-12-08"
+
+hardware:
+  tested: "HP ZBook Ultra G1a, AMD Ryzen AI Max+ PRO 395"
+  supported: "AMD Ryzen AI Max (Strix Halo), Linux x86_64"
+os: "Ubuntu 24.04 LTS"
