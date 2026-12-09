@@ -4,22 +4,24 @@
 
 name: chief-of-staff
 version: 0.1.0
-status: showcase                    # demonstrated by AMD; not installable from this blueprint
-title: "Chief of Staff"
+status: preview                     # an installable preview release, ahead of general availability
+title: "AI Chief of Staff"
 description:
-  short: "A desktop assistant that turns mail, calendar, chat and tickets into a prioritized day."
+  short: "A personal AI assistant on each Ryzen AI PC that turns mail, meetings, chat and tickets into a prioritized day."
   full: >-
     A Windows desktop assistant for AMD Ryzen AI PCs. It reads Outlook mail and calendar,
-    Microsoft Teams, Jira, GitHub and Hacker News, and builds a prioritized task list with the
-    evidence behind each task. Frequent, sensitive jobs run on local models on the PC; heavier
-    reasoning goes to cloud models. Calendar changes reach Outlook only after the user approves them.
+    Microsoft Teams, OneNote, local folders, Jira, GitHub and Hacker News, and builds a prioritized task list with the
+    evidence behind each task. Finding tasks, search and speech run on local models on the PC;
+    heavier reasoning goes to a cloud model. Calendar changes reach Outlook only after the user
+    approves them.
 tags: "agents, productivity, email, calendar, local-llm, hybrid-ai"
 verticals: "cross-industry"
 
 source:
   name: "Chief of Staff"
   version: "0.3.0"
-  availability: "AMD internal preview"
+  repository: https://github.com/amd/chief-of-staff
+  availability: "open-source preview"
 
 hardware:
   tested: "AMD Ryzen AI MAX+ PRO 395"
@@ -27,6 +29,6 @@ hardware:
 os: "Windows 11"
 
 requires:
-  - Microsoft 365 (Outlook mail and calendar); optional Teams, Jira and GitHub
-  - a cloud model provider for the cloud jobs
+  - a Microsoft 365 work account (mail, calendar, Teams, OneNote); optional Jira and GitHub
+  - a key for the cloud model, for ranking, chat and summaries
   - about 8 GB of disk for local models

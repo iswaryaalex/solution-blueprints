@@ -18,4 +18,4 @@ components:
   - name: SQLite
     spdx: LicenseRef-PublicDomain
   - name: Tauri
-    spdx: MIT
+    spdx: Apache-2.0 OR MIT
