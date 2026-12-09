@@ -1,0 +1,21 @@
+# Copyright © Advanced Micro Devices, Inc., or its affiliates.
+#
+# SPDX-License-Identifier: MIT
+
+# Main third-party software in the app. The models are downloaded on first use, each under
+# its own license (see its model card). The app's THIRD_PARTY_NOTICES lists every component.
+components:
+  - name: FastAPI
+    spdx: MIT
+  - name: LangGraph
+    spdx: MIT
+  - name: Lemonade
+    spdx: Apache-2.0
+  - name: llama.cpp
+    spdx: MIT
+  - name: React
+    spdx: MIT
+  - name: SQLite
+    spdx: LicenseRef-PublicDomain
+  - name: Tauri
+    spdx: MIT
