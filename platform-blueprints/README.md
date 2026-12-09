@@ -8,11 +8,11 @@ This directory contains non-k8s based blueprints: applications that run on a sin
 
 | Blueprint | Status | Description |
 |-----------|--------|-------------|
-| [AMD GAS + Cisco DefenseClaw: Deskside Governed Secure Agent Gateway](deskside-governed-secure-agent-gateway/README.md) | Deployable | A governed local agentic stack on AMD Ryzen AI Max: run AI agents on real work with every action permitted, contained and audited. Built on GAS v0.1.0 and Cisco DefenseClaw. |
-| [Deskside Secure Agent Gateway](deskside-secure-agent-gateway/README.md) | Deployable | Earlier engineering snapshot of the gateway |
+| [AMD GAS + Cisco DefenseClaw: Deskside Governed Secure Agent Gateway](deskside-governed-secure-agent-gateway/README.md) | Experimental | A governed local agentic stack on AMD Ryzen AI Max: run AI agents on real work with every action permitted, contained and audited. Built on GAS v0.1.0 and Cisco DefenseClaw. |
+| [Deskside Secure Agent Gateway](deskside-secure-agent-gateway/README.md) | Experimental | Earlier engineering snapshot of the gateway |
 
-**Deployable:** you can install it from the blueprint. **Showcase:** AMD demonstrates it; the
-blueprint explains how it works and how to build the same pattern.
+**Experimental:** an early release for evaluation and pilots; it may change between versions.
+**Preview:** an installable preview release, ahead of general availability.
 
 ## Adding a Platform Blueprint
 

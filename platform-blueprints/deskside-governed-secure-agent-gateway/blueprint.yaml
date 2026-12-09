@@ -6,7 +6,7 @@
 # Helm charts; this file plays the role of Chart.yaml's annotations.
 name: deskside-governed-secure-agent-gateway
 version: 0.1.0
-status: deployable          # deployable: customers can install it; showcase: demonstrated by AMD
+status: experimental        # experimental: early release for evaluation and pilots; preview: installable preview
 title: "AMD GAS + Cisco DefenseClaw: Deskside Governed Secure Agent Gateway"
 description:
   short: "A governed local agentic stack on AMD Ryzen AI Max: run AI agents on real work with every action permitted, contained and audited."
