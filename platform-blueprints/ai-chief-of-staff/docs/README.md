@@ -30,25 +30,7 @@ let it propose calendar changes that reach Outlook only after you approve them.
 **The outcome:** you start the day knowing what matters most, with the evidence one click away, and
 nothing in your calendar changes without you.
 
-```mermaid
-flowchart TD
-    work["Outlook, Teams, Jira and GitHub"]
-    context["OneNote, shared documents, local files and Hacker News"]
-    subgraph pc["AMD Ryzen AI PC"]
-        sync["Sync connected sources"]
-        db[("Local database")]
-        app["Chief of Staff · tasks, projects and chat"]
-        local["Local models via Lemonade"]
-        approval["Review a proposed calendar change"]
-        sync --> db --> app
-        app <--> local
-        app --> approval
-    end
-    work --> sync
-    context --> sync
-    app <-->|Relevant context and model responses| cloud["Configured cloud model"]
-    approval -->|Only when approved| calendar["Outlook calendar"]
-```
+![Work sources are read by Chief of Staff on the PC. The app syncs them, finds and ranks tasks, and answers questions with sources. It runs local models through Lemonade on the Ryzen AI Max GPU, keeps its data in a local database, and proposes calendar changes for your approval. Heavier jobs go to a cloud model.](architecture-diagram.png)
 
 ## Key Capabilities
 
