@@ -17,7 +17,7 @@ Charts are published to `registry-1.docker.io/amdenterpriseai`. Deployment instr
 | Path | Description |
 |------|-------------|
 | [`solution-blueprints/`](solution-blueprints/README.md) | Kubernetes applications. Each directory is a Helm chart. |
-| [`platform-blueprints/`](platform-blueprints/) | Single-machine applications. |
+| [`platform-blueprints/`](platform-blueprints/deskside-secure-agent-gateway/README.md) | Single-machine applications. |
 | [`aimcharts/`](aimcharts/aimchart-llm/README.md) | Reusable Helm charts for AIM models and supporting services. |
 
 ## Solution Blueprints
