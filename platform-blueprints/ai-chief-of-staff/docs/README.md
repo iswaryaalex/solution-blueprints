@@ -11,8 +11,9 @@ meetings, chat and tickets, and tells you what to do first.
 
 A good chief of staff reads everything that comes in, works out what needs you, briefs you each
 morning, and checks with you before changing your schedule. This blueprint gives every employee one,
-running on their own PC. Local AI on the Ryzen AI Max GPU does the everyday reading, so work data
-stays on the machine; a cloud model handles the heavier reasoning.
+running on their own PC. Chief of Staff stores synced work data on the PC. Depending on the selected
+profile, it sends relevant work content to the model provider for jobs such as ranking, chat and summaries.
+See [Deployment and Security](DEPLOYMENT.md#what-stays-on-the-pc-and-what-leaves) for the data flow.
 
 It is a Windows desktop app, not a server or Kubernetes deployment, built on the open-source
 [Chief of Staff](https://github.com/amd/chief-of-staff) 0.3.0 preview.
@@ -33,14 +34,16 @@ nothing in your calendar changes without you.
 
 ## Key Capabilities
 
-- **One task list** from Outlook mail and calendar, Teams, OneNote, local folders, Jira and GitHub,
-  each task linked to the items it came from. A new sync never duplicates a task or overwrites your edits.
+- **One task list** built from actionable work in Outlook, Teams, Jira and GitHub, with links to
+  the source items. Group related tasks in a project so you can review its open follow-ups together.
+  OneNote pages, shared documents and local files provide evidence for search and chat.
+  A new sync never duplicates a task or overwrites your edits.
 - **Chat about a task:** answers cite the messages and links they used.
 - **Calendar changes on approval:** it can propose creating, changing or cancelling a meeting you
   organize; Outlook changes only after you approve that exact change.
 - **Daily briefing** at 7am (Pacific time by default), and code reviews of GitHub pull requests waiting on you, shown in the app.
 - **Dictation:** press Ctrl+Shift+Space and speak; speech is transcribed on the PC.
-- **Projects:** group tasks, and tell the app where new tasks belong.
+- **Project instructions:** tell the app where new tasks belong as they arrive.
 
 ## How It Works
 
@@ -151,6 +154,23 @@ Summarize the source.
 ```
 
 Expected: answers drawn from the task's evidence, naming the sender and thread, or links, they used.
+
+### Follow up across Outlook, Teams and Jira
+
+Choose a project you already follow across these sources. For example, a launch organizer emails
+you asking for the presenter’s name by Thursday. Alex volunteers in the project’s Teams chat,
+and the Jira issue “Confirm launch review presenter” is still **To Do**.
+
+Sync your connected sources, select a task in the project and ask a question like this one:
+
+```text
+What do I still owe for the launch review? Show me which source supports each part of your answer.
+```
+
+In this example, you still owe the organizer a confirmed name by Thursday. Alex has volunteered,
+and the confirmation task is still open. Check the deadline against the email, the offer against
+the Teams message, and the status against the Jira issue. If chat cannot find one of the records,
+check the source before following up.
 
 **Plan your day**
 
